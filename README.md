@@ -1,4 +1,4 @@
-# MT5 Wine API
+# Headless MT5
 
 A Dockerised **HTTP wrapper around [MetaTrader 5](https://www.metatrader5.com/)**, running
 under [Wine](https://www.winehq.org/) on Linux. The official `MetaTrader5` Python package is
@@ -6,18 +6,16 @@ Windows-only; this image runs the MT5 terminal and a Windows Python build inside
 prefix, and exposes the library over a clean [FastAPI](https://fastapi.tiangolo.com/) REST
 interface so you can drive MT5 from any Linux host, container, or language.
 
+Largely built for healdess environments.
+
 A [KasmVNC](https://github.com/linuxserver/docker-baseimage-kasmvnc) web desktop is bundled
 for the one-time interactive broker login.
-
-> **Status:** extracted from a private trading system and published as a standalone
-> component. The API is broker-agnostic, though it has been exercised primarily against
-> Pepperstone XAUUSD.
 
 ---
 
 ## How it works
 
-```
+```text
 ┌─────────────────────────── Docker container ───────────────────────────┐
 │  linuxserver/baseimage-kasmvnc (Ubuntu Noble + KasmVNC web desktop)     │
 │                                                                         │
